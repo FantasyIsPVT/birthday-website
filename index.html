@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A special birthday surprise filled with love, just for you." />
+  <title>Happy Birthday, Beautiful 🌸</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ============================================================ -->
+  <!--  WELCOME SCREEN                                               -->
+  <!-- ============================================================ -->
+  <div id="welcome-screen">
+    <!-- Animated petals background -->
+    <div class="petals-container" id="welcome-petals"></div>
+
+    <!-- Glowing orbs -->
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+
+    <div class="welcome-content">
+      <div class="welcome-sparkle-ring"></div>
+      <p class="welcome-sub">✨ A little something just for you ✨</p>
+      <h1 class="welcome-title">My Love,<br /><span class="title-accent">Anwesha</span></h1>
+      <p class="welcome-tagline">Close your eyes, take a breath — your surprise awaits…</p>
+      <button id="enter-btn" class="enter-btn" aria-label="Open your birthday gift">
+        <span class="btn-inner">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/>
+            <circle cx="12" cy="10" r="3"/>
+          </svg>
+          Open Your Gift
+        </span>
+        <span class="btn-shimmer"></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!--  MUSIC TOGGLE (persists after welcome)                        -->
+  <!-- ============================================================ -->
+  <button id="music-toggle" class="music-toggle hidden" aria-label="Toggle background music">
+    <svg id="icon-play" class="music-icon" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M9 18V6l13 6-13 6z"/>
+    </svg>
+    <svg id="icon-pause" class="music-icon hidden" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+    </svg>
+  </button>
+
+  <!-- Background audio -->
+  <audio id="bg-music" loop>
+    <source src="lihaaz.mp3.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- ============================================================ -->
+  <!--  MAIN CONTENT                                                 -->
+  <!-- ============================================================ -->
+  <main id="main-content" class="hidden" aria-label="Birthday surprise content">
+
+    <!-- Floating canvas particles -->
+    <canvas id="particle-canvas" aria-hidden="true"></canvas>
+
+    <!-- ── HERO SECTION ────────────────────────────────────────── -->
+    <section class="hero-section" id="hero">
+      <div class="hero-bg-orbs">
+        <div class="hero-orb hero-orb-1"></div>
+        <div class="hero-orb hero-orb-2"></div>
+      </div>
+      <div class="hero-inner scroll-reveal">
+        <div class="hero-badge">🌸 Today is your day 🌸</div>
+        <h1 class="hero-title">
+          Happy Birthday,<br />
+          <em class="hero-name">My Love</em>
+        </h1>
+        <p class="hero-subtitle">
+          Every moment with you feels like the universe's greatest gift.<br />
+          Today, I celebrate you — beautifully, endlessly, completely.
+        </p>
+        <div class="hero-divider">
+          <span class="divider-line"></span>
+          <span class="divider-rose">🌹</span>
+          <span class="divider-line"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── COUNTDOWN / DATE BANNER ────────────────────────────── -->
+    <section class="date-banner scroll-reveal" id="date-banner">
+      <div class="date-pill">
+        <span class="date-icon">🗓</span>
+        <span id="birthday-date-display" class="date-text">Your Special Day</span>
+        <span class="date-icon">✨</span>
+      </div>
+    </section>
+
+    <!-- ── LOVE MESSAGE ───────────────────────────────────────── -->
+    <section class="message-section scroll-reveal" id="message">
+      <div class="section-tag">A note from the heart</div>
+      <h2 class="section-title">You Are My Everything</h2>
+      <div class="message-card">
+        <div class="message-quote-mark">"</div>
+        <p class="message-text">
+          In a world full of ordinary moments, you are the extraordinary one. Your laughter
+          is my favourite sound, your smile my favourite sight, and your love the most
+          precious thing I have ever known. On this beautiful day, I want you to feel every
+          bit as magical as you make me feel — every single day.
+        </p>
+        <p class="message-text">
+          Happy Birthday, my darling. Here's to a year as radiant, as joyful, and as
+          breathtakingly beautiful as you are.
+        </p>
+        <div class="message-signature">— Forever yours, with all my love 💕</div>
+      </div>
+    </section>
+
+    <!-- ── GIFT BOXES SECTION ─────────────────────────────────── -->
+    <section class="gifts-section" id="gifts">
+      <div class="scroll-reveal">
+        <div class="section-tag">Three little surprises</div>
+        <h2 class="section-title">Open Your Gifts</h2>
+        <p class="gifts-subtitle">Each box holds a secret just for you. Tap to reveal…</p>
+      </div>
+
+      <div class="gift-grid scroll-reveal">
+        <!-- Gift Box 1 -->
+        <div class="gift-box" id="gift-1" role="button" tabindex="0" aria-label="Open gift 1" data-gift="1">
+          <div class="gift-box-front">
+            <div class="gift-lid">
+              <div class="gift-lid-ribbon"></div>
+            </div>
+            <div class="gift-body">
+              <div class="gift-ribbon-v"></div>
+              <div class="gift-bow">
+                <div class="bow-left"></div>
+                <div class="bow-right"></div>
+                <div class="bow-center"></div>
+              </div>
+            </div>
+            <p class="gift-hint">Tap me 💝</p>
+          </div>
+          <div class="gift-reveal" aria-live="polite">
+            <div class="reveal-sparkles" aria-hidden="true">✨</div>
+            <div class="reveal-icon">💌</div>
+            <p class="reveal-quote">
+              "In all the world, there is no heart for me like yours. In all the world, there is no love for you like mine."
+            </p>
+            <span class="reveal-author">— Maya Angelou</span>
+          </div>
+        </div>
+
+        <!-- Gift Box 2 -->
+        <div class="gift-box gift-box--2" id="gift-2" role="button" tabindex="0" aria-label="Open gift 2" data-gift="2">
+          <div class="gift-box-front">
+            <div class="gift-lid">
+              <div class="gift-lid-ribbon"></div>
+            </div>
+            <div class="gift-body">
+              <div class="gift-ribbon-v"></div>
+              <div class="gift-bow">
+                <div class="bow-left"></div>
+                <div class="bow-right"></div>
+                <div class="bow-center"></div>
+              </div>
+            </div>
+            <p class="gift-hint">Tap me 🎀</p>
+          </div>
+          <div class="gift-reveal" aria-live="polite">
+            <div class="reveal-sparkles" aria-hidden="true">🌸</div>
+            <div class="reveal-icon">🌹</div>
+            <p class="reveal-quote">
+              "I love you not only for what you are, but for what I am when I am with you."
+            </p>
+            <span class="reveal-author">— Roy Croft</span>
+          </div>
+        </div>
+
+        <!-- Gift Box 3 -->
+        <div class="gift-box gift-box--3" id="gift-3" role="button" tabindex="0" aria-label="Open gift 3" data-gift="3">
+          <div class="gift-box-front">
+            <div class="gift-lid">
+              <div class="gift-lid-ribbon"></div>
+            </div>
+            <div class="gift-body">
+              <div class="gift-ribbon-v"></div>
+              <div class="gift-bow">
+                <div class="bow-left"></div>
+                <div class="bow-right"></div>
+                <div class="bow-center"></div>
+              </div>
+            </div>
+            <p class="gift-hint">Tap me 🎁</p>
+          </div>
+          <div class="gift-reveal" aria-live="polite">
+            <div class="reveal-sparkles" aria-hidden="true">💫</div>
+            <div class="reveal-icon">💫</div>
+            <p class="reveal-quote">
+              "She is clothed in strength and dignity, and she laughs without fear of the future."
+            </p>
+            <span class="reveal-author">— Proverbs 31:25</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── PHOTO / QUOTE GALLERY ──────────────────────────────── -->
+    <section class="gallery-section scroll-reveal" id="gallery">
+      <div class="section-tag">Reasons I adore you</div>
+      <h2 class="section-title">Why I Love You</h2>
+      <div class="reasons-grid">
+        <div class="reason-card reason-card--1">
+          <span class="reason-icon">😂</span>
+          <h3 class="reason-title">Your Laughter</h3>
+          <p class="reason-text">It's the most beautiful sound in my universe — infectious, warm, and completely irresistible.</p>
+        </div>
+        <div class="reason-card reason-card--2">
+          <span class="reason-icon">🌙</span>
+          <h3 class="reason-title">Your Depth</h3>
+          <p class="reason-text">You think, feel, and love with a depth that constantly amazes me and draws me closer to you.</p>
+        </div>
+        <div class="reason-card reason-card--3">
+          <span class="reason-icon">💪</span>
+          <h3 class="reason-title">Your Strength</h3>
+          <p class="reason-text">The quiet courage with which you face every challenge makes me fall for you a little more each day.</p>
+        </div>
+        <div class="reason-card reason-card--4">
+          <span class="reason-icon">🌷</span>
+          <h3 class="reason-title">Your Kindness</h3>
+          <p class="reason-text">The gentle, generous way you treat everyone around you shows me what a beautiful soul you truly are.</p>
+        </div>
+        <div class="reason-card reason-card--5">
+          <span class="reason-icon">✨</span>
+          <h3 class="reason-title">Your Spark</h3>
+          <p class="reason-text">That light in your eyes when you talk about something you love — it's pure magic, and I live for it.</p>
+        </div>
+        <div class="reason-card reason-card--6">
+          <span class="reason-icon">🏠</span>
+          <h3 class="reason-title">You, Just You</h3>
+          <p class="reason-text">Simply you — unapologetically, wonderfully, perfectly you — are the greatest reason of all.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── POLAROID PHOTO GALLERY ───────────────────────────────── -->
+    <section class="polaroid-section" id="our-memories">
+      <div class="scroll-reveal" style="text-align:center;">
+        <div class="section-tag">Us, forever 📷</div>
+        <h2 class="section-title">Our Memories</h2>
+        <p class="polaroid-subtitle">Every photo a chapter, every moment a treasure…</p>
+      </div>
+
+      <div class="polaroid-stage scroll-reveal">
+
+        <!-- Photo 1 -->
+        <div class="polaroid polaroid--1">
+          <div class="polaroid-inner">
+            <div class="polaroid-img-wrap">
+              <img src="photos/photo1.jpg" alt="Our memory 1" class="polaroid-img" loading="lazy" />
+            </div>
+            <p class="polaroid-caption">✨ তুমি পাশে থাকলে, পৃথিবীর সবচেয়ে সুন্দর জুটিটা যেন আমরাই। ❤️</p>
+          </div>
+        </div>
+
+        <!-- Photo 2 -->
+        <div class="polaroid polaroid--2">
+          <div class="polaroid-inner">
+            <div class="polaroid-img-wrap">
+              <img src="photos/photo2.jpg" alt="Our memory 2" class="polaroid-img" loading="lazy" />
+            </div>
+            <p class="polaroid-caption">💕 তোমার সাথে প্রতিটা ছবি শুধু ছবি নয়, একটা সুন্দর স্মৃতি। 📸💕</p>
+          </div>
+        </div>
+
+        <!-- Photo 3 -->
+        <div class="polaroid polaroid--3">
+          <div class="polaroid-inner">
+            <div class="polaroid-img-wrap">
+              <img src="photos/photo3.jpg" alt="Our memory 3" class="polaroid-img" loading="lazy" />
+            </div>
+            <p class="polaroid-caption">🌸 একসাথে আমরা—চোখে শান্তি, মনে ভালোবাসা। 🫶</p>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- ── ROMANTIC QUOTES SECTION ───────────────────────────────── -->
+    <section class="quotes-section" id="our-quotes">
+
+      <!-- Floating decorative petals -->
+      <div class="qs-petal qs-petal-1" aria-hidden="true">🌸</div>
+      <div class="qs-petal qs-petal-2" aria-hidden="true">✨</div>
+      <div class="qs-petal qs-petal-3" aria-hidden="true">🌹</div>
+      <div class="qs-petal qs-petal-4" aria-hidden="true">💫</div>
+
+      <div class="scroll-reveal qs-header">
+        <div class="section-tag">Words from the heart 💌</div>
+        <h2 class="section-title">Just For You</h2>
+        <p class="qs-subtitle">Three little truths I carry with me, every single day.</p>
+      </div>
+
+      <div class="qs-grid scroll-reveal">
+
+        <!-- Quote Card 1 -->
+        <div class="qs-card qs-card--1">
+          <div class="qs-card-glow"></div>
+          <div class="qs-card-inner">
+            <div class="qs-number">01</div>
+            <div class="qs-icon-wrap">
+              <span class="qs-icon">🕐</span>
+            </div>
+            <blockquote class="qs-text">
+              Nothing is better than the time I get to spend with you.
+            </blockquote>
+            <div class="qs-line"></div>
+            <cite class="qs-attr">—</cite>
+          </div>
+          <div class="qs-shine"></div>
+        </div>
+
+        <!-- Quote Card 2 (featured / tall) -->
+        <div class="qs-card qs-card--2 qs-card--featured">
+          <div class="qs-card-glow"></div>
+          <div class="qs-card-inner">
+            <div class="qs-number">02</div>
+            <div class="qs-icon-wrap">
+              <span class="qs-icon">👀</span>
+            </div>
+            <blockquote class="qs-text">
+              In a world full of people, my eyes will always search for you.
+            </blockquote>
+            <div class="qs-line"></div>
+            <cite class="qs-attr">— </cite>
+          </div>
+          <div class="qs-stars" aria-hidden="true">
+            <span>✦</span><span>✧</span><span>✦</span>
+          </div>
+          <div class="qs-shine"></div>
+        </div>
+
+        <!-- Quote Card 3 -->
+        <div class="qs-card qs-card--3">
+          <div class="qs-card-glow"></div>
+          <div class="qs-card-inner">
+            <div class="qs-number">03</div>
+            <div class="qs-icon-wrap">
+              <span class="qs-icon">🎲</span>
+            </div>
+            <blockquote class="qs-text">
+              You are the best unplanned thing that happened in my life.
+            </blockquote>
+            <div class="qs-line"></div>
+            <cite class="qs-attr">—</cite>
+          </div>
+          <div class="qs-shine"></div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ── HER SOLO PHOTO GALLERY ────────────────────────────────── -->
+    <section class="solo-section" id="just-her">
+
+      <div class="solo-header scroll-reveal">
+        <div class="section-tag">captured in a moment 📸</div>
+        <h2 class="section-title">She Is Magic</h2>
+        <p class="solo-subtitle">A few frames of the most beautiful person I know.</p>
+      </div>
+
+      <!-- Photo rows — alternate slide from left / right -->
+
+      <!-- Row 1 — slide from LEFT -->
+      <div class="solo-row solo-row--left">
+        <div class="solo-img-wrap">
+          <img src="photos/her/her1.jpg.JPG" alt="Her photo 1" class="solo-img" loading="lazy" />
+          <div class="solo-img-overlay"></div>
+        </div>
+        <div class="solo-caption">
+          <span class="solo-caption-num">01</span>
+          <p class="solo-caption-text">✨ তুমি আমার জীবনের সবচেয়ে সুন্দর কবিতা, যা আমি প্রতিদিন নতুন করে পড়তে চাই। ❤️</p>
+        </div>
+      </div>
+
+      <!-- Row 2 — slide from RIGHT -->
+      <div class="solo-row solo-row--right">
+        <div class="solo-caption">
+          <span class="solo-caption-num">02</span>
+          <p class="solo-caption-text">✨ তোমার হাসিটুকুই আমার দিনের সবচেয়ে বড় সুখ।</p>
+        </div>
+        <div class="solo-img-wrap">
+          <img src="photos/her/her2.jpg.JPG" alt="Her photo 2" class="solo-img" loading="lazy" />
+          <div class="solo-img-overlay"></div>
+        </div>
+      </div>
+
+      <!-- Row 3 — slide from LEFT -->
+      <div class="solo-row solo-row--left">
+        <div class="solo-img-wrap">
+          <img src="photos/her/her3.jpg.JPG" alt="Her photo 3" class="solo-img" loading="lazy" />
+          <div class="solo-img-overlay"></div>
+        </div>
+        <div class="solo-caption">
+          <span class="solo-caption-num">03</span>
+          <p class="solo-caption-text">✨  আমার পৃথিবীর সবচেয়ে সুন্দর মানুষটা তুমি।</p>
+        </div>
+      </div>
+
+      <!-- Row 4 — slide from RIGHT -->
+      <div class="solo-row solo-row--right">
+        <div class="solo-caption">
+          <span class="solo-caption-num">04</span>
+          <p class="solo-caption-text">✨ তোমার হাসিটাই আমার পৃথিবীর সবচেয়ে সুন্দর দৃশ্য। ❤️</p>
+        </div>
+        <div class="solo-img-wrap">
+          <img src="photos/her/her4.jpg.JPG" alt="Her photo 4" class="solo-img" loading="lazy" />
+          <div class="solo-img-overlay"></div>
+        </div>
+      </div>
+
+      <!-- Row 5 — slide from LEFT -->
+      <div class="solo-row solo-row--left">
+        <div class="solo-img-wrap">
+          <img src="photos/her/her5.jpg.JPG" alt="Her photo 5" class="solo-img" loading="lazy" />
+          <div class="solo-img-overlay"></div>
+        </div>
+        <div class="solo-caption">
+          <span class="solo-caption-num">05</span>
+          <p class="solo-caption-text">✨ তোমার মুখে হাসি থাকলে, আমার পুরো পৃথিবীটাই আলোয় ভরে ওঠে। ✨</p>
+        </div>
+      </div>
+
+      <!-- Row 6 — slide from RIGHT -->
+      <div class="solo-row solo-row--right">
+        <div class="solo-caption">
+          <span class="solo-caption-num">06</span>
+          <p class="solo-caption-text">✨ তোমার চোখে আমি আমার ভবিষ্যৎ দেখতে পাই। ✨</p>
+        </div>
+        <div class="solo-img-wrap">
+          <img src="photos/her/her6.jpg.jpg" alt="Her photo 6" class="solo-img" loading="lazy" />
+          <div class="solo-img-overlay"></div>
+        </div>
+      </div>
+
+      <!-- Row 7 — slide from LEFT -->
+      <div class="solo-row solo-row--left">
+        <div class="solo-img-wrap">
+          <img src="photos/her/her7.jpg.jpg" alt="Her photo 7" class="solo-img" loading="lazy" />
+          <div class="solo-img-overlay"></div>
+        </div>
+        <div class="solo-caption">
+          <span class="solo-caption-num">07</span>
+          <p class="solo-caption-text">✨ যতবার তোমাকে দেখি, ততবার নতুন করে প্রেমে পড়ি। 💕</p>
+        </div>
+      </div>
+
+      
+
+    </section>
+
+    <!-- ── LOVE LETTER ───────────────────────────────────────── -->
+    <section class="love-letter-section scroll-reveal" id="love-letter">
+
+      <!-- Floating hearts background -->
+      <div class="ll-hearts-bg" aria-hidden="true">
+        <span class="ll-heart ll-h1">💕</span>
+        <span class="ll-heart ll-h2">❤️</span>
+        <span class="ll-heart ll-h3">🌸</span>
+        <span class="ll-heart ll-h4">💖</span>
+        <span class="ll-heart ll-h5">✨</span>
+        <span class="ll-heart ll-h6">💝</span>
+        <span class="ll-heart ll-h7">🌹</span>
+        <span class="ll-heart ll-h8">💗</span>
+      </div>
+
+      <div class="ll-header">
+        <div class="section-tag">from my heart to yours 💌</div>
+        <h2 class="section-title">A Love Letter</h2>
+      </div>
+
+      <!-- Envelope + Letter wrapper -->
+      <div class="ll-envelope-wrap" id="ll-envelope-wrap">
+
+        <!-- Envelope (visible first) -->
+        <div class="ll-envelope" id="ll-envelope" role="button" tabindex="0" aria-label="Open love letter">
+          <div class="ll-env-body">
+            <div class="ll-env-flap" id="ll-env-flap"></div>
+            <div class="ll-env-seal" id="ll-env-seal">
+              <span class="ll-seal-icon">💌</span>
+            </div>
+            <p class="ll-env-hint">Tap to open 💕</p>
+          </div>
+        </div>
+
+        <!-- Letter (revealed after envelope opens) -->
+        <div class="ll-letter" id="ll-letter" aria-hidden="true">
+          <!-- Paper lines decoration -->
+          <div class="ll-paper-lines" aria-hidden="true">
+            <div class="ll-line"></div><div class="ll-line"></div>
+            <div class="ll-line"></div><div class="ll-line"></div>
+            <div class="ll-line"></div><div class="ll-line"></div>
+          </div>
+
+          <!-- Letter content -->
+          <div class="ll-letter-inner">
+            <p class="ll-date">July 15th, 2026</p>
+            <p class="ll-salutation">My Dearest Love,</p>
+
+            <p class="ll-para ll-para--1">
+              There are a thousand things I want to say to you — things that live
+              somewhere between my heartbeat and my breath, things too tender for
+              ordinary words. So today, on the most beautiful day of the year —
+              your birthday — I am writing them down, just for you.
+            </p>
+
+            <p class="ll-para ll-para--2">
+              You came into my life and quietly rearranged everything. Not with
+              noise or fanfare, but with a warmth so gentle I didn't even realise
+              I had been cold before you. You are the kind of person poems are
+              written about, the kind of love songs are made for — and I get to
+              call you <em>mine</em>.
+            </p>
+
+            <p class="ll-para ll-para--3">
+              I love the way your eyes light up when something makes you happy.
+              I love the sound of your laughter — the real one, the unguarded one
+              that sneaks out when you least expect it. I love how deeply you
+              feel everything, how fiercely you care, how softly you love.
+            </p>
+
+            <p class="ll-para ll-para--4">
+              On this day, I wish you every beautiful thing this world has to
+              offer. I wish you mornings that feel like poetry, evenings wrapped
+              in gold, and a heart so full it overflows. Most of all, I wish you
+              the kind of happiness that comes from knowing, truly knowing —
+              <em>you are loved.</em>
+            </p>
+
+            <p class="ll-para ll-para--5">
+              Happy Birthday, my love. Thank you for existing. Thank you for being
+              you. Thank you for letting me love you.
+            </p>
+
+            <div class="ll-closing">
+              <p class="ll-closing-line">Forever and always, with every heartbeat,</p>
+              <p class="ll-signature">Yours Supratim 💕</p>
+            </div>
+
+            <!-- Wax seal at bottom -->
+            <div class="ll-wax-seal" aria-hidden="true">
+              <span class="ll-wax-icon">🌹</span>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /.ll-envelope-wrap -->
+
+      <!-- Floating kissing hearts that burst when letter opens -->
+      <div class="ll-burst-hearts" id="ll-burst-hearts" aria-hidden="true"></div>
+
+    </section>
+
+    <!-- ── FINAL WISH ─────────────────────────────────────────── -->
+    <section class="final-section scroll-reveal" id="final">
+      <div class="final-orb-1"></div>
+      <div class="final-orb-2"></div>
+      <div class="final-inner">
+        <div class="candle-animation" aria-hidden="true">
+          <div class="candle">
+            <div class="flame">
+              <div class="flame-inner"></div>
+            </div>
+            <div class="candle-body"></div>
+            <div class="candle-drip candle-drip-1"></div>
+            <div class="candle-drip candle-drip-2"></div>
+          </div>
+          <div class="candle">
+            <div class="flame">
+              <div class="flame-inner"></div>
+            </div>
+            <div class="candle-body"></div>
+          </div>
+          <div class="candle">
+            <div class="flame">
+              <div class="flame-inner"></div>
+            </div>
+            <div class="candle-body"></div>
+            <div class="candle-drip candle-drip-1"></div>
+          </div>
+        </div>
+        <h2 class="final-title">Make a Wish, Darling</h2>
+        <p class="final-subtitle">
+          May every dream you carry find its way to you this year.<br />
+          May joy be your constant companion and love your greatest blessing.
+        </p>
+        <div class="final-wish-btn-wrap">
+          <button id="wish-btn" class="wish-btn" aria-label="Make a birthday wish">
+            🎂 Blow the Candles
+          </button>
+        </div>
+        <div id="confetti-container" class="confetti-container" aria-hidden="true"></div>
+        <p class="final-footer">Made with 💕 just for you</p>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
